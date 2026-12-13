@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Blox Fruits Trade Checker</title>
+<style>
+:root{--bg:#0b1220;--panel:#131f32;--panel2:#192941;--line:#293b55;--text:#eef5ff;--muted:#9db0c9;--cyan:#5eead4;--blue:#60a5fa;--gold:#fbbf24;--red:#fb7185}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#17304b 0,transparent 32%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:980px;margin:auto;padding:22px 15px 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.brand{display:flex;align-items:center;gap:11px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#5eead4,#3b82f6);display:grid;place-items:center;color:#071522;font-size:23px;font-weight:900}.brand h1{font-size:19px;margin:0}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}.tag{border:1px solid #31506c;color:var(--cyan);border-radius:99px;padding:7px 10px;font-size:11px;white-space:nowrap}
+.hero{padding:21px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(120deg,#172b43,#132033);margin-bottom:16px}.hero h2{font-size:24px;margin:0 0 7px}.hero p{color:var(--muted);margin:0;line-height:1.5}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px;min-width:0}.card h3{margin:0 0 12px;font-size:16px;display:flex;align-items:center;justify-content:space-between}.side-label{font-size:11px;color:var(--muted);font-weight:500}.entry{display:grid;grid-template-columns:minmax(0,1fr) 82px 34px;gap:7px;margin:8px 0}.entry select,.entry input,.search{min-width:0;width:100%;border:1px solid var(--line);background:#0e1929;color:var(--text);border-radius:10px;padding:10px;font:inherit}.entry input{text-align:right}.remove{border:1px solid #563746;background:#2b1c2b;color:#fda4af;border-radius:9px;font-size:18px}.add{width:100%;border:1px dashed #45627e;background:#14263b;color:var(--cyan);border-radius:10px;padding:10px;margin-top:7px;font-weight:650}.sum{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:13px;border-top:1px solid var(--line);color:var(--muted)}.sum strong{font-size:19px;color:var(--text)}.result{margin-top:14px;padding:17px;border:1px solid var(--line);border-radius:16px;background:#111e30}.result-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.pill{padding:7px 13px;border-radius:99px;font-weight:850;letter-spacing:.5px}.w{background:#123d35;color:#6ee7b7}.f{background:#3c3217;color:#fde68a}.l{background:#48202b;color:#fda4af}.result p{color:var(--muted);margin:9px 0 0;line-height:1.5}.meter{height:9px;background:#26374e;border-radius:99px;overflow:hidden;margin-top:13px}.meter span{display:block;height:100%;background:linear-gradient(90deg,#5eead4,#60a5fa);width:50%}.section{margin-top:17px}.section h3{font-size:17px}.search{margin:4px 0 10px}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:13px}.table{width:100%;border-collapse:collapse;min-width:480px}.table th,.table td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);font-size:13px}.table th{color:var(--muted);background:#17263b}.table tr:last-child td{border-bottom:0}.demand{color:var(--cyan);font-weight:700}.note{color:var(--muted);font-size:12px;line-height:1.6;margin-top:13px}.sources a{color:#7dd3fc;text-decoration:none}.sources a:hover{text-decoration:underline}.reset{background:none;border:0;color:#93c5fd;text-decoration:underline;font:inherit;font-size:12px}
+@media(max-width:680px){.grid{grid-template-columns:1fr}.wrap{padding:15px 12px 35px}.hero h2{font-size:21px}.tag{font-size:10px}.entry{grid-template-columns:minmax(0,1fr) 76px 34px}}
+</style>
+
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#101827">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+</head>
+<body><main class="wrap">
+<header class="top"><div class="brand"><div class="logo">B</div><div><h1>Blox Fruits Trade Checker</h1><p>Value • Demand • W/F/L Calculator</p></div></div><span class="tag">COMMUNITY EDITION</span></header>
+<section class="hero"><h2>Cek trade sebelum deal ⚡</h2><p>Masukkan buah yang kamu berikan dan terima. Kalkulator akan membandingkan estimasi value komunitas dan demand.</p></section>
+<div class="grid">
+<section class="card"><h3><span>🟦 Kamu memberikan</span><span class="side-label">YOUR OFFER</span></h3><div id="give"></div><button class="add" onclick="addRow('give')">＋ Tambah buah</button><div class="sum"><span>Total value</span><strong id="giveTotal">0</strong></div></section>
+<section class="card"><h3><span>🟩 Kamu menerima</span><span class="side-label">YOU GET</span></h3><div id="get"></div><button class="add" onclick="addRow('get')">＋ Tambah buah</button><div class="sum"><span>Total value</span><strong id="getTotal">0</strong></div></section>
+</div>
+<section class="result"><div class="result-top"><div><div class="side-label">HASIL PERBANDINGAN</div><div id="verdict" style="font-size:22px;font-weight:900;margin-top:4px">Tambahkan buah</div></div><span id="pill" class="pill f">—</span></div><p id="explain">Pilih buah di kedua sisi untuk melihat hasil trade.</p><div class="meter"><span id="meter"></span></div></section>
+<section class="card section"><h3>📚 Database value buah <button class="reset" onclick="resetData()">Reset data awal</button></h3><input class="search" id="search" placeholder="Cari nama buah..." oninput="renderTable()"><div class="table-wrap"><table class="table"><thead><tr><th>Buah</th><th>Value (Physical)</th><th>Demand</th><th>Edit value</th></tr></thead><tbody id="tbody"></tbody></table></div><p class="note">Value dapat kamu edit sesuai pantauan komunitas. Perubahan tersimpan di browser perangkat ini. Data awal adalah snapshot komunitas, bukan nilai resmi game.</p></section>
+<p class="note sources">Referensi snapshot komunitas: <a href="https://bloxfruitsvalues.net/values" target="_blank" rel="noopener">BloxFruitsValues</a> (11 Des 2026) dan <a href="https://tradekitsune.com/bloxfruits/value" target="_blank" rel="noopener">TradeKitsune</a> (13 Des 2026). Sumber-sumber komunitas dapat berbeda; gunakan satu acuan yang sama saat menilai kedua sisi trade. W/F/L di sini hanya berdasarkan total value, belum menjamin trade diterima pemain lain.</p>
+</main>
+<script>
+const initial=[
+{name:"West Dragon",value:2880000000,demand:8},{name:"East Dragon",value:2400000000,demand:8},
+{name:"Kitsune",value:480000000,demand:8},{name:"Magnet",value:340000000,demand:8},
+{name:"Control",value:90000000,demand:7},{name:"Yeti",value:70000000,demand:6},
+{name:"Gas",value:60000000,demand:10},{name:"Venom",value:100000000,demand:7},
+{name:"Tiger",value:80000000,demand:7},{name:"Dough",value:30000000,demand:10},
+{name:"Lightning",value:20000000,demand:6},{name:"Buddha",value:10000000,demand:10},
+{name:"Portal",value:10000000,demand:10},{name:"Gravity",value:10000000,demand:5},
+{name:"Pain",value:10000000,demand:5},{name:"Spirit",value:10000000,demand:6},
+{name:"Mammoth",value:9440000,demand:5},{name:"T-Rex",value:20000000,demand:7},
+{name:"Shadow",value:6780000,demand:5},{name:"Rumble",value:7000000,demand:7}
+];
+let fruits=load();
+function load(){try{return JSON.parse(localStorage.getItem("bfvc_data"))||initial.map(x=>({...x}))}catch(e){return initial.map(x=>({...x}))}}
+function save(){localStorage.setItem("bfvc_data",JSON.stringify(fruits))}
+function fmt(n){if(n>=1e9)return (n/1e9).toFixed(2).replace(/\.?0+$/,"")+"B";if(n>=1e6)return (n/1e6).toFixed(n>=1e8?0:2).replace(/\.?0+$/,"")+"M";if(n>=1e3)return (n/1e3).toFixed(1)+"K";return String(n)}
+function options(selected){return fruits.map(f=>`<option ${f.name===selected?"selected":""} value="${f.name.replaceAll('"','&quot;')}">${f.name}</option>`).join("")}
+function addRow(side,name=fruits[0].name){const el=document.createElement("div");el.className="entry";el.innerHTML=`<select aria-label="Pilih buah" onchange="calculate()">${options(name)}</select><input type="number" min="0" step="1000" value="1" aria-label="Jumlah" onchange="calculate()" oninput="calculate()"><button class="remove" aria-label="Hapus" onclick="this.parentElement.remove();calculate()">×</button>`;document.getElementById(side).appendChild(el);calculate()}
+function total(side){return [...document.querySelectorAll(`#${side} .entry`)].reduce((s,row)=>{const f=fruits.find(x=>x.name===row.querySelector("select").value);return s+(f?f.value:0)*Math.max(0,Number(row.querySelector("input").value)||0)},0)}
+function calculate(){let a=total("give"),b=total("get");document.getElementById("giveTotal").textContent=fmt(a);document.getElementById("getTotal").textContent=fmt(b);let v=document.getElementById("verdict"),p=document.getElementById("pill"),e=document.getElementById("explain"),m=document.getElementById("meter");if(!a&&!b){v.textContent="Tambahkan buah";p.textContent="—";p.className="pill f";e.textContent="Pilih buah di kedua sisi untuk melihat hasil trade.";m.style.width="50%";return}if(!a||!b){v.textContent="Lengkapi kedua sisi";p.textContent="—";p.className="pill f";e.textContent="Masukkan setidaknya satu buah pada masing-masing sisi.";m.style.width="50%";return}let diff=(b-a)/a*100,ratio=b/(a+b)*100,cls=Math.abs(diff)<=10?"F":diff>10?"W":"L";p.textContent=cls;p.className="pill "+(cls==="W"?"w":cls==="L"?"l":"f");v.textContent=cls==="W"?"WIN untuk kamu!":cls==="L"?"LOSE untuk kamu":"FAIR / Seimbang";e.textContent=`Kamu memberi ${fmt(a)} dan menerima ${fmt(b)}. Selisih ${Math.abs(diff).toFixed(1)}% ${diff>0?"lebih tinggi di sisi yang kamu terima":diff<0?"lebih tinggi di sisi yang kamu berikan":"(seimbang)"}. Demand juga perlu dipertimbangkan.`;m.style.width=Math.max(3,Math.min(97,ratio))+"%"}
+function renderTable(){let q=document.getElementById("search").value.toLowerCase();document.getElementById("tbody").innerHTML=fruits.filter(f=>f.name.toLowerCase().includes(q)).map(f=>`<tr><td><b>${f.name}</b></td><td>${fmt(f.value)}</td><td class="demand">${f.demand}/10</td><td><input aria-label="Edit value ${f.name}" type="number" min="0" step="1000" value="${f.value}" style="width:120px;background:#0e1929;color:white;border:1px solid #293b55;border-radius:7px;padding:7px" onchange="editValue('${f.name.replaceAll("'","\\'")}',this.value)"></td></tr>`).join("")}
+function editValue(name,val){let f=fruits.find(x=>x.name===name);if(f&&Number(val)>=0){f.value=Number(val);save();renderTable();calculate()}}
+function resetData(){if(confirm("Kembalikan semua value ke data awal?")){fruits=initial.map(x=>({...x}));save();renderTable();calculate()}}
+addRow("give");addRow("get");renderTable();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(err => console.log("PWA offline setup:", err));
+  });
+}
+</script>
+</body></html>

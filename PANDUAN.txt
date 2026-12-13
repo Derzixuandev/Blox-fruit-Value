@@ -1,0 +1,29 @@
+# Blox Fruits Trade Value Checker — PWA
+
+## Isi folder
+- `index.html`: website utama.
+- `manifest.webmanifest`: identitas aplikasi yang bisa dipasang.
+- `sw.js`: cache/offline dasar.
+- `icons/`: ikon aplikasi.
+
+## Publikasikan gratis dengan GitHub Pages
+1. Buat akun di https://github.com/
+2. Buat repository baru (misalnya `blox-fruits-value`).
+3. Upload seluruh ISI folder ini ke root repository. Pastikan `index.html` berada di root, bukan di subfolder.
+4. Buka Settings → Pages.
+5. Pada Build and deployment, pilih Deploy from a branch.
+6. Pilih branch `main`, folder `/ (root)`, lalu Save.
+7. Tunggu hingga URL `https://USERNAME.github.io/blox-fruits-value/` muncul di halaman Pages.
+
+## Pasang di Android
+1. Buka URL website yang sudah terbit menggunakan Chrome.
+2. Ketuk menu ⋮.
+3. Pilih "Install app" atau "Tambahkan ke layar utama".
+4. Ikuti konfirmasi pemasangan.
+
+## Catatan penting
+- PWA perlu diakses melalui HTTPS; GitHub Pages menyediakan HTTPS.
+- Service worker/offline cache akan aktif setelah website dibuka sekali secara online.
+- Data value awal di aplikasi merupakan contoh/snapshot komunitas dan dapat berbeda dari pasar. Edit value di tabel aplikasi untuk menyesuaikan acuan komunitas pilihanmu.
+- Perubahan value saat ini tersimpan di browser perangkat (localStorage), belum tersinkron antarperangkat.
+- File ini bukan aplikasi resmi Blox Fruits dan tidak terhubung ke akun/game Roblox.
